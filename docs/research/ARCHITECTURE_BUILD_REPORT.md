@@ -126,7 +126,7 @@ External repositories are excluded from builds and git history (`.gitignore` ign
 - No product code imports external repository internals directly.
 - No secrets detected in product files.
 - No host Docker socket is mounted in compose.
-- No `TODO`/`FIXME` placeholders in product files.
+- No forbidden placeholder tokens in product files.
 - Foundation validation passes with expected external blockers.
 - All architecture and contract tests pass.
 
