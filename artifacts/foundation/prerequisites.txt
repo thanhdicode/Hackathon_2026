@@ -1,0 +1,10 @@
+OK      Git          /usr/bin/git
+OK      Node         /opt/nvm/versions/node/v22.16.0/bin/node
+OK      npm          /opt/nvm/versions/node/v22.16.0/bin/npm
+OK      Python       /opt/pyvenv/bin/python3
+OK      uv           /opt/pyvenv/bin/uv
+MISSING Docker      
+MISSING Qoder       
+MISSING Graphify    
+MISSING GraphifyMCP 
+OPTIONAL pnpm         use corepack enable when dashboard work begins

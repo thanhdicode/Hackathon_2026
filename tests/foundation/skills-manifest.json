@@ -1,0 +1,112 @@
+[
+  {
+    "name": "project-orientation",
+    "path": ".qoder/skills/project-orientation/SKILL.md",
+    "description": "Use when starting work in this repository or when project context, architecture, or current priorities are unclear."
+  },
+  {
+    "name": "brainstorming-and-scope",
+    "path": ".qoder/skills/brainstorming-and-scope/SKILL.md",
+    "description": "Use when a feature, agent capability, workflow, or architecture change has multiple plausible interpretations or risks uncontrolled scope."
+  },
+  {
+    "name": "writing-implementation-plans",
+    "path": ".qoder/skills/writing-implementation-plans/SKILL.md",
+    "description": "Use when an approved requirement needs multi-file or multi-step implementation."
+  },
+  {
+    "name": "test-driven-development",
+    "path": ".qoder/skills/test-driven-development/SKILL.md",
+    "description": "Use when implementing any feature or bugfix with testable behavior."
+  },
+  {
+    "name": "systematic-debugging",
+    "path": ".qoder/skills/systematic-debugging/SKILL.md",
+    "description": "Use when tests fail, browser behavior is unexpected, automation is flaky, or the root cause is unknown."
+  },
+  {
+    "name": "verification-before-completion",
+    "path": ".qoder/skills/verification-before-completion/SKILL.md",
+    "description": "Use before claiming work is complete, fixed, passing, deployable, or ready for review."
+  },
+  {
+    "name": "requesting-code-review",
+    "path": ".qoder/skills/requesting-code-review/SKILL.md",
+    "description": "Use after a self-contained task or major milestone is implemented and verified."
+  },
+  {
+    "name": "receiving-code-review",
+    "path": ".qoder/skills/receiving-code-review/SKILL.md",
+    "description": "Use when review feedback is received, especially if it is ambiguous, risky, or technically questionable."
+  },
+  {
+    "name": "security-review",
+    "path": ".qoder/skills/security-review/SKILL.md",
+    "description": "Use when code handles untrusted repositories, websites, credentials, browser sessions, shell commands, networking, storage, or deployment."
+  },
+  {
+    "name": "dependency-audit",
+    "path": ".qoder/skills/dependency-audit/SKILL.md",
+    "description": "Use when adding, upgrading, replacing, or vendoring a package, repository, MCP server, or external agent framework."
+  },
+  {
+    "name": "autoqa-product-modeling",
+    "path": ".qoder/skills/autoqa-product-modeling/SKILL.md",
+    "description": "Use when defining personas, user goals, journeys, product states, business invariants, or Product Intent Graph entities."
+  },
+  {
+    "name": "browser-agent-engineering",
+    "path": ".qoder/skills/browser-agent-engineering/SKILL.md",
+    "description": "Use when building or modifying browser-use, Playwright, browser sessions, action translation, tracing, or replay."
+  },
+  {
+    "name": "persona-and-journey-design",
+    "path": ".qoder/skills/persona-and-journey-design/SKILL.md",
+    "description": "Use when generating a usability persona or task journey for product exploration and evaluation."
+  },
+  {
+    "name": "evidence-collection",
+    "path": ".qoder/skills/evidence-collection/SKILL.md",
+    "description": "Use when a browser, command, model, build, test, or agent decision must support a defect or verification claim."
+  },
+  {
+    "name": "symptom-to-source-localization",
+    "path": ".qoder/skills/symptom-to-source-localization/SKILL.md",
+    "description": "Use when a reproduced user-visible symptom must be mapped to likely source files, symbols, routes, or line ranges."
+  },
+  {
+    "name": "reproduce-before-patch",
+    "path": ".qoder/skills/reproduce-before-patch/SKILL.md",
+    "description": "Use when any defect is proposed for automated or agent-assisted repair."
+  },
+  {
+    "name": "patch-acceptance-gate",
+    "path": ".qoder/skills/patch-acceptance-gate/SKILL.md",
+    "description": "Use when evaluating whether a candidate patch may be marked verified or sent for human review."
+  },
+  {
+    "name": "behavioral-diff-analysis",
+    "path": ".qoder/skills/behavioral-diff-analysis/SKILL.md",
+    "description": "Use when comparing product behavior before and after a patch or migration."
+  },
+  {
+    "name": "agent-observability",
+    "path": ".qoder/skills/agent-observability/SKILL.md",
+    "description": "Use when adding agent steps, tools, retries, models, costs, artifacts, or run-state transitions."
+  },
+  {
+    "name": "graphify-navigation",
+    "path": ".qoder/skills/graphify-navigation/SKILL.md",
+    "description": "Use when understanding architecture, tracing call paths, analyzing dependencies or blast radius, preparing refactors, or localizing faults in a repository with Graphify output."
+  },
+  {
+    "name": "cloud-run-deployment",
+    "path": ".qoder/skills/cloud-run-deployment/SKILL.md",
+    "description": "Use when containerizing or deploying AutoQA control plane, browser workers, patch jobs, verifier jobs, queues, storage, secrets, or IAM on Google Cloud."
+  },
+  {
+    "name": "hero-demo-readiness",
+    "path": ".qoder/skills/hero-demo-readiness/SKILL.md",
+    "description": "Use when preparing, rehearsing, or recovering the hackathon hero demo."
+  }
+]

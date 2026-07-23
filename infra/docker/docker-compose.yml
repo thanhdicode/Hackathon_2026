@@ -1,0 +1,106 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: autoqa
+      POSTGRES_PASSWORD: autoqa
+      POSTGRES_DB: autoqa
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoqa"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  control-plane:
+    build:
+      context: ../..
+      dockerfile: infra/docker/control-plane.Dockerfile
+    environment:
+      DATABASE_URL: postgresql://autoqa:autoqa@postgres:5432/autoqa
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    # CPU and memory limits are documented for the target Cloud Run size.
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2G
+
+  browser-worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/browser-worker.Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+    network_mode: service:control-plane
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  patch-worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/patch-worker.Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+    # Isolated sandbox; no host Docker socket is mounted.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  verifier:
+    build:
+      context: ../..
+      dockerfile: infra/docker/verifier.Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - control-plane
+
+volumes:
+  postgres_data:

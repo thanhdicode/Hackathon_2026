@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerificationResult",
+  "type": "object",
+  "required": [
+    "base_reproduction_failed",
+    "build_passed",
+    "narrow_tests_passed",
+    "affected_tests_passed",
+    "browser_replay_passed",
+    "security_passed",
+    "verdict"
+  ],
+  "properties": {
+    "base_reproduction_failed": {
+      "type": "boolean"
+    },
+    "build_passed": {
+      "type": "boolean"
+    },
+    "narrow_tests_passed": {
+      "type": "boolean"
+    },
+    "affected_tests_passed": {
+      "type": "boolean"
+    },
+    "browser_replay_passed": {
+      "type": "boolean"
+    },
+    "visual_behavior_diff_approved": {
+      "type": "boolean"
+    },
+    "security_passed": {
+      "type": "boolean"
+    },
+    "verdict": {
+      "enum": [
+        "VERIFIED_CANDIDATE",
+        "REJECTED",
+        "HUMAN_REVIEW"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

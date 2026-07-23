@@ -1,0 +1,242 @@
+[
+  {
+    "name": "team-lead",
+    "path": ".qoder/agents/team-lead.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "skills": [
+      "project-orientation",
+      "writing-implementation-plans",
+      "verification-before-completion",
+      "requesting-code-review"
+    ],
+    "mcpServers": [
+      "graphify"
+    ]
+  },
+  {
+    "name": "research-architect",
+    "path": ".qoder/agents/research-architect.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "skills": [
+      "project-orientation",
+      "dependency-audit",
+      "brainstorming-and-scope"
+    ],
+    "mcpServers": [
+      "graphify"
+    ]
+  },
+  {
+    "name": "repository-analyst",
+    "path": ".qoder/agents/repository-analyst.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "skills": [
+      "project-orientation",
+      "graphify-navigation"
+    ],
+    "mcpServers": [
+      "graphify"
+    ]
+  },
+  {
+    "name": "product-modeler",
+    "path": ".qoder/agents/product-modeler.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "skills": [
+      "autoqa-product-modeling",
+      "persona-and-journey-design"
+    ],
+    "mcpServers": []
+  },
+  {
+    "name": "browser-explorer",
+    "path": ".qoder/agents/browser-explorer.md",
+    "tools": [
+      "Read"
+    ],
+    "skills": [
+      "browser-agent-engineering",
+      "evidence-collection"
+    ],
+    "mcpServers": [
+      "playwright"
+    ]
+  },
+  {
+    "name": "functional-judge",
+    "path": ".qoder/agents/functional-judge.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "skills": [
+      "evidence-collection",
+      "reproduce-before-patch"
+    ],
+    "mcpServers": [
+      "playwright"
+    ]
+  },
+  {
+    "name": "ux-judge",
+    "path": ".qoder/agents/ux-judge.md",
+    "tools": [
+      "Read"
+    ],
+    "skills": [
+      "persona-and-journey-design",
+      "evidence-collection"
+    ],
+    "mcpServers": [
+      "playwright"
+    ]
+  },
+  {
+    "name": "reproduction-agent",
+    "path": ".qoder/agents/reproduction-agent.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash",
+      "Write",
+      "Edit"
+    ],
+    "skills": [
+      "reproduce-before-patch",
+      "test-driven-development",
+      "browser-agent-engineering"
+    ],
+    "mcpServers": [
+      "playwright"
+    ]
+  },
+  {
+    "name": "fault-localizer",
+    "path": ".qoder/agents/fault-localizer.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "skills": [
+      "symptom-to-source-localization",
+      "graphify-navigation",
+      "evidence-collection"
+    ],
+    "mcpServers": [
+      "graphify"
+    ]
+  },
+  {
+    "name": "patch-agent",
+    "path": ".qoder/agents/patch-agent.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash",
+      "Write",
+      "Edit"
+    ],
+    "skills": [
+      "test-driven-development",
+      "systematic-debugging"
+    ],
+    "mcpServers": []
+  },
+  {
+    "name": "verification-agent",
+    "path": ".qoder/agents/verification-agent.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash"
+    ],
+    "skills": [
+      "patch-acceptance-gate",
+      "behavioral-diff-analysis",
+      "verification-before-completion",
+      "security-review"
+    ],
+    "mcpServers": [
+      "playwright",
+      "graphify"
+    ]
+  },
+  {
+    "name": "security-reviewer",
+    "path": ".qoder/agents/security-reviewer.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "skills": [
+      "security-review",
+      "dependency-audit"
+    ],
+    "mcpServers": [
+      "graphify"
+    ]
+  },
+  {
+    "name": "devops-agent",
+    "path": ".qoder/agents/devops-agent.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash",
+      "Write",
+      "Edit"
+    ],
+    "skills": [
+      "cloud-run-deployment",
+      "security-review",
+      "verification-before-completion"
+    ],
+    "mcpServers": []
+  },
+  {
+    "name": "memory-curator",
+    "path": ".qoder/agents/memory-curator.md",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Write",
+      "Edit"
+    ],
+    "skills": [
+      "project-orientation",
+      "agent-observability"
+    ],
+    "mcpServers": [
+      "graphify"
+    ]
+  }
+]

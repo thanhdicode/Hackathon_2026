@@ -1,0 +1,8 @@
+{
+  "state": "BLOCKED_EXTERNAL",
+  "checked_at": "2026-07-23T00:00:00+07:00",
+  "commit_sha": null,
+  "graph_commit": null,
+  "reason": "uv tool install graphifyy failed because the sandbox package registry returned HTTP 503; graph artifacts were not fabricated.",
+  "required_resolution": "Run scripts/bootstrap/install-tools.sh --graphify on a networked developer machine, then make graph."
+}

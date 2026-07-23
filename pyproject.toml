@@ -1,0 +1,57 @@
+[project]
+name = "autoqa-foundation"
+version = "0.1.0"
+description = "Engineering foundation for AutoQA Closed-Loop Product Tester"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/contracts",
+    "packages/agent-protocol",
+    "packages/evidence-schema",
+    "packages/product-model",
+    "packages/product-intent-graph",
+    "packages/cognitive-runtime",
+    "packages/shared",
+    "services/control-plane",
+    "services/orchestrator",
+    "services/browser-worker",
+    "services/repository-analyzer",
+    "services/fault-localizer",
+    "services/patch-worker",
+    "services/verifier",
+]
+
+[tool.uv.sources]
+autoqa-contracts = { workspace = true }
+autoqa-agent-protocol = { workspace = true }
+autoqa-evidence-schema = { workspace = true }
+autoqa-product-model = { workspace = true }
+autoqa-product-intent-graph = { workspace = true }
+autoqa-cognitive-runtime = { workspace = true }
+autoqa-shared = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages", "services"]
+pythonpath = [
+    "packages/contracts/src",
+    "packages/agent-protocol/src",
+    "packages/evidence-schema/src",
+    "packages/product-model/src",
+    "packages/product-intent-graph/src",
+    "packages/cognitive-runtime/src",
+    "packages/shared/src",
+    "services/control-plane/src",
+    "services/orchestrator/src",
+    "services/browser-worker/src",
+    "services/repository-analyzer/src",
+    "services/fault-localizer/src",
+    "services/patch-worker/src",
+    "services/verifier/src",
+]

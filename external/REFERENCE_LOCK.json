@@ -1,0 +1,42 @@
+[
+  {
+    "name": "browser-use",
+    "repository": "https://github.com/browser-use/browser-use.git",
+    "commit": "96ec5dc1378d26f7dd155df0cef9d6c3e32752dc",
+    "license": "MIT",
+    "purpose": "reference and adapter development",
+    "runtime_integration": "pinned package behind adapter",
+    "cloned_at": "2026-07-23T08:38:05.505304+00:00",
+    "status": "CLONED"
+  },
+  {
+    "name": "openhands",
+    "repository": "https://github.com/All-Hands-AI/OpenHands.git",
+    "commit": "96f902a9ac14bf5edfb2e47d759d75c91e4faf28",
+    "license": "MIT",
+    "purpose": "reference and adapter development",
+    "runtime_integration": "pinned package behind adapter",
+    "cloned_at": "2026-07-23T08:38:06.431217+00:00",
+    "status": "CLONED"
+  },
+  {
+    "name": "uxagent",
+    "repository": "https://github.com/neuhai/UXAgent.git",
+    "commit": "4d3b1f1c1fef93c5e2ea7d104153ea164ba1acbd",
+    "license": "MIT",
+    "purpose": "reference and adapter development",
+    "runtime_integration": "pinned package behind adapter",
+    "cloned_at": "2026-07-23T08:38:07.219397+00:00",
+    "status": "CLONED"
+  },
+  {
+    "name": "stagehand",
+    "repository": "https://github.com/browserbase/stagehand.git",
+    "commit": "2557a797fd685702236d59c1adca02e34fa87f3c",
+    "license": "MIT",
+    "purpose": "reference and adapter development",
+    "runtime_integration": "pinned package behind adapter",
+    "cloned_at": "2026-07-23T08:38:08.137084+00:00",
+    "status": "CLONED"
+  }
+]

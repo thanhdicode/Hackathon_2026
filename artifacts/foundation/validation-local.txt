@@ -1,0 +1,9 @@
+AutoQA Foundation Validation
+errors=0 warnings=0 external_blockers=6
+BLOCKER Docker is not installed in the current environment
+BLOCKER Qoder CLI is not installed in the current environment
+BLOCKER Graphify CLI is not installed in the current environment
+BLOCKER Graphify MCP is not installed in the current environment
+BLOCKER real graphify-out/graph.json is missing
+BLOCKER Graphify status is BLOCKED_EXTERNAL
+RESULT  PASS_WITH_EXTERNAL_BLOCKERS

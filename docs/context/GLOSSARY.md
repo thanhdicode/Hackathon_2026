@@ -1,0 +1,21 @@
+# Glossary
+
+- **Observation:** Timestamped state captured from a target or tool.
+- **Evidence:** Immutable referenced data supporting a claim.
+- **Symptom:** User-visible or runtime manifestation of a potential defect.
+- **Bug:** Reproducible violation of an approved expectation or invariant.
+- **Reproduction:** Minimal deterministic procedure and assertion that demonstrates the bug.
+- **Journey:** Persona-specific sequence pursuing a product goal.
+- **Intent:** User goal and expected business outcome represented in the Product Intent Graph.
+- **Root cause:** Source/runtime condition causally responsible for the reproduced defect.
+- **Candidate:** Ranked possible source location awaiting validation.
+- **Patch:** Scoped source change against a known base commit.
+- **Verification:** Independent execution of mandatory gates against the candidate patch.
+- **Regression:** Previously valid behavior broken by the candidate.
+- **Acceptance gate:** Ordered deterministic checks required for `VERIFIED_CANDIDATE`.
+- **Agent slop:** Unnecessary, ungrounded, or scope-expanding agent changes.
+- **Product Intent Graph:** Graph of personas, goals, journeys, states, invariants, evidence, and source/runtime links.
+- **Repository graph:** Graph of files, symbols, calls, dependencies, routes, and inferred relationships.
+- **Behavioral diff:** Comparison of pre/post-patch user-visible and runtime outcomes.
+- **Deterministic oracle:** Explicit assertion whose result does not depend on model opinion.
+- **Model judge:** Probabilistic evaluator whose output is labeled inference and confidence.
