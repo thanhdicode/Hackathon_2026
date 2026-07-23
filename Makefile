@@ -1,4 +1,4 @@
-.PHONY: check-prerequisites bootstrap graph graph-update graph-query validate-foundation validate-foundation-local docs-check skills-check agents-check mcp-check demo-install demo-start demo-test hero-demo hero-demo-reset hero-demo-report
+.PHONY: check-prerequisites bootstrap graph graph-update graph-query validate-foundation validate-foundation-local docs-check skills-check agents-check mcp-check demo-install demo-start demo-test hero-demo hero-demo-reset hero-demo-report human-web-demo persona-evaluation-demo
 
 check-prerequisites:
 	./scripts/bootstrap/check-prerequisites.sh
@@ -56,3 +56,9 @@ hero-demo-reset:
 hero-demo-report:
 	@echo "Hero demo report — check artifacts/runs/ for latest run"
 	@ls -t artifacts/runs/ 2>/dev/null | head -1 | xargs -I{} cat artifacts/runs/{}/manifest.json 2>/dev/null || echo "No runs found"
+
+human-web-demo:
+	$(PYTHON) -m autoqa_orchestrator.human_web_demo --approve-patch
+
+persona-evaluation-demo:
+	$(PYTHON) -c "from autoqa_orchestrator.human_web_demo import run_persona_evaluation_demo; import json; print(json.dumps(run_persona_evaluation_demo(), indent=2))"
