@@ -12,6 +12,17 @@ class Persona(BaseModel):
     goals: list[str]
     constraints: list[str] = []
     assumptions: list[str] = []
+    background: str = ""
+    experience_level: str = "intermediate"
+    primary_goal: str = ""
+    secondary_goals: list[str] = []
+    behavior_patterns: list[str] = []
+    trust_expectations: list[str] = []
+    accessibility_needs: list[str] = []
+    abandonment_conditions: list[str] = []
+    success_criteria: list[str] = []
+    viewport_width: int = 1280
+    viewport_height: int = 720
 
 
 class PersonaSet(BaseModel):
