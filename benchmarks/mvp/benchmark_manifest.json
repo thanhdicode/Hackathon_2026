@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "coupon-discount",
+      "name": "Coupon Discount Bug",
+      "description": "Fixed-amount discount instead of percentage for SAVE10 coupon",
+      "fixture_mode": "coupon-buggy",
+      "target_url": "http://localhost:3111",
+      "persona": "budget-shopper",
+      "goal": "Add products to cart, apply coupon SAVE10 at checkout, verify discount is 10% of subtotal",
+      "business_invariant": "discount = Math.round(subtotal * 0.10); total = subtotal - discount",
+      "expected_subtotal_vnd": 200000,
+      "expected_discount_vnd": 20000,
+      "expected_total_vnd": 180000,
+      "defect_category": "pricing-logic",
+      "ground_truth_source": {
+        "file": "src/lib/pricing.ts",
+        "symbol": "calculateDiscount",
+        "_note": "This field is for scoring only. It is NEVER passed to runtime agents."
+      },
+      "reset_command": "python scripts/restore_fixture.py coupon-buggy",
+      "success_criteria": {
+        "defect_detected": true,
+        "reproduction_confirmed": true,
+        "localization_top3": true,
+        "patch_created": true,
+        "build_passed": true,
+        "verification_passed": true,
+        "regression_free": true
+      },
+      "max_runtime_seconds": 300,
+      "max_cost_usd": 0.50
+    },
+    {
+      "id": "cart-quantity",
+      "name": "Cart Quantity Subtotal Bug",
+      "description": "calculateCartSubtotal ignores quantity, returns sum of unit prices only",
+      "fixture_mode": "quantity-buggy",
+      "target_url": "http://localhost:3111",
+      "persona": "bulk-buyer",
+      "goal": "Add products to cart, increase quantity of an item, verify subtotal reflects quantity",
+      "business_invariant": "subtotal = sum(priceVnd * quantity) for all cart items",
+      "expected_subtotal_vnd_with_qty_2": 160000,
+      "defect_category": "cart-logic",
+      "ground_truth_source": {
+        "file": "src/lib/cart-utils.ts",
+        "symbol": "calculateCartSubtotal",
+        "_note": "This field is for scoring only. It is NEVER passed to runtime agents."
+      },
+      "reset_command": "python scripts/restore_fixture.py quantity-buggy",
+      "success_criteria": {
+        "defect_detected": true,
+        "reproduction_confirmed": true,
+        "localization_top3": true,
+        "patch_created": true,
+        "build_passed": true,
+        "verification_passed": true,
+        "regression_free": true
+      },
+      "max_runtime_seconds": 300,
+      "max_cost_usd": 0.50
+    }
+  ]
+}

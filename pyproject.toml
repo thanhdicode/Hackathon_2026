@@ -39,6 +39,7 @@ line-length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "packages", "services"]
+norecursedirs = ["tests/credentialed"]
 pythonpath = [
     "packages/contracts/src",
     "packages/agent-protocol/src",

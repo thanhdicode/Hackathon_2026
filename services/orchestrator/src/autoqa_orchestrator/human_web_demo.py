@@ -115,9 +115,16 @@ class HumanWebDemoResult:
 class HumanWebDemo:
     """Orchestrates the human web evaluation demo."""
 
-    def __init__(self, approve_patch: bool = False) -> None:
+    def __init__(
+        self,
+        approve_patch: bool = False,
+        scenario: str = "coupon-buggy",
+        mode: str = "fallback",
+    ) -> None:
         self.run_id = gen_id("hwd")
         self.approve_patch = approve_patch
+        self.scenario = scenario
+        self.mode = mode
         self.result = HumanWebDemoResult(run_id=self.run_id)
         self._artifacts_dir = ARTIFACTS_ROOT / self.run_id
         self._start_time = 0.0
@@ -152,10 +159,10 @@ class HumanWebDemo:
 
     def _run_demo(self, base_url: str, port: int) -> None:
         # Step 1: Restore buggy fixture
-        self._log("START", "Restoring buggy fixture")
+        self._log("START", f"Restoring fixture: {self.scenario}")
         restore_script = REPO_ROOT / "scripts" / "restore_fixture.py"
         subprocess.run(
-            [sys.executable, str(restore_script), "buggy"],
+            [sys.executable, str(restore_script), self.scenario],
             capture_output=True, text=True, cwd=str(REPO_ROOT), check=True,
         )
 
@@ -370,10 +377,16 @@ class HumanWebDemo:
             browser.close()
 
         builder = ProductIntentGraphBuilder(run_id=self.run_id)
-        business_invariants = [{
-            "description": "discount = subtotal * 0.10",
-            "check_expression": "discount == round(subtotal * 0.10)",
-        }]
+        if self.scenario == "quantity-buggy":
+            business_invariants = [{
+                "description": "subtotal = sum(price * quantity)",
+                "check_expression": "subtotal == sum(price * qty)",
+            }]
+        else:
+            business_invariants = [{
+                "description": "discount = subtotal * 0.10",
+                "check_expression": "discount == round(subtotal * 0.10)",
+            }]
         return builder.build(
             base_url=base_url,
             dom_snapshots=dom_snapshots,
@@ -400,18 +413,19 @@ class HumanWebDemo:
             journey_steps=journey_steps,
         )
 
-        # Try browser-use adapter
-        try:
-            from autoqa_browser.browser_use_adapter import BrowserUseAdapter
-            adapter = BrowserUseAdapter(headless=True)
-            result = asyncio.run(adapter.execute_journey(request))
-            if result.stop_reason != "BLOCKED_BY_MODEL_CREDENTIAL":
-                return result
-            self._log("BROWSER", "browser-use blocked by credential, using deterministic Playwright fallback")
-        except Exception as e:
-            self._log("BROWSER", f"browser-use unavailable ({e}), using deterministic Playwright fallback")
+        if self.mode == "credentialed":
+            # Try browser-use adapter
+            try:
+                from autoqa_browser.browser_use_adapter import BrowserUseAdapter
+                adapter = BrowserUseAdapter(headless=True)
+                result = asyncio.run(adapter.execute_journey(request))
+                if result.stop_reason != "BLOCKED_BY_MODEL_CREDENTIAL":
+                    return result
+                self._log("BROWSER", "browser-use blocked by credential, using deterministic Playwright fallback")
+            except Exception as e:
+                self._log("BROWSER", f"browser-use unavailable ({e}), using deterministic Playwright fallback")
 
-        # Deterministic Playwright fallback
+        # Deterministic Playwright fallback (or default for fallback mode)
         adapter = PlaywrightAdapter(headless=True)
         return asyncio.run(adapter.execute_journey(request))
 
@@ -576,6 +590,13 @@ class HumanWebDemo:
         manifest = {
             "run_id": self.run_id,
             "status": self.result.status,
+            "scenario": self.scenario,
+            "execution_mode": self.mode,
+            "browser_engine": "browser-use" if self.mode == "credentialed" else "playwright-fallback",
+            "model_provider": os.environ.get("AUTOQA_LLM_PROVIDER", "none"),
+            "code_agent_engine": os.environ.get("AUTOQA_CODE_AGENT", "restricted-local"),
+            "real_model_invoked": self.mode == "credentialed",
+            "fallback_used": self.mode == "fallback",
             "persona_name": self.result.persona_name,
             "pig_node_count": self.result.pig_node_count,
             "pig_edge_count": self.result.pig_edge_count,
@@ -599,9 +620,13 @@ class HumanWebDemo:
         self._save_json("manifest.json", manifest)
 
 
-def run_human_web_demo(approve_patch: bool = False) -> HumanWebDemoResult:
+def run_human_web_demo(
+    approve_patch: bool = False,
+    scenario: str = "coupon-buggy",
+    mode: str = "fallback",
+) -> HumanWebDemoResult:
     """Run the human web evaluation demo."""
-    demo = HumanWebDemo(approve_patch=approve_patch)
+    demo = HumanWebDemo(approve_patch=approve_patch, scenario=scenario, mode=mode)
     return demo.run()
 
 
@@ -731,9 +756,21 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Run human web evaluation demo")
     parser.add_argument("--approve-patch", action="store_true", help="Auto-approve patch application")
+    parser.add_argument("--scenario", type=str, default="coupon-buggy",
+                        choices=["coupon-buggy", "quantity-buggy"],
+                        help="Defect scenario to run")
+    parser.add_argument("--mode", type=str, default="fallback",
+                        choices=["fallback", "credentialed"],
+                        help="Execution mode: fallback (Playwright) or credentialed (browser-use + OpenHands)")
     args = parser.parse_args()
-    result = run_human_web_demo(approve_patch=args.approve_patch)
+    result = run_human_web_demo(
+        approve_patch=args.approve_patch,
+        scenario=args.scenario,
+        mode=args.mode,
+    )
     print(f"\nStatus: {result.status}")
+    print(f"Scenario: {args.scenario}")
+    print(f"Mode: {args.mode}")
     print(f"Persona: {result.persona_name}")
     print(f"PIG nodes: {result.pig_node_count}, edges: {result.pig_edge_count}")
     print(f"Plan actions: {result.plan_action_count}")

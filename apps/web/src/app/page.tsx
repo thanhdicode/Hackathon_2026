@@ -25,6 +25,13 @@ interface RunStatus {
   rejected_injections?: number;
   replay_compiled?: boolean;
   duration_seconds?: number;
+  scenario?: string;
+  execution_mode?: string;
+  browser_engine?: string;
+  model_provider?: string;
+  code_agent_engine?: string;
+  real_model_invoked?: boolean;
+  fallback_used?: boolean;
 }
 
 interface RunEvent {
@@ -62,6 +69,8 @@ export default function HomePage() {
   const [events, setEvents] = useState<RunEvent[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [scenario, setScenario] = useState<string>("coupon-buggy");
+  const [mode, setMode] = useState<string>("fallback");
 
   const pollRun = async (runId: string) => {
     try {
@@ -93,6 +102,8 @@ export default function HomePage() {
           repository_path: "fixtures/demo-app",
           journey_id: "hero-checkout-save10",
           approve_patch: true,
+          scenario: scenario,
+          mode: mode,
         }),
       });
       if (!res.ok) {
@@ -108,7 +119,7 @@ export default function HomePage() {
       setLoading(false);
       setRun({
         run_id: "sample-run",
-        status: "HUMAN_WEB_AGENT_BLOCKED_BY_CREDENTIAL",
+        status: "HACKATHON_MVP_BLOCKED_BY_CREDENTIAL",
         bug_detected: true,
         reproduction_confirmed: true,
         top_candidate_file: "src/lib/pricing.ts",
@@ -129,6 +140,13 @@ export default function HomePage() {
         rejected_injections: 0,
         replay_compiled: true,
         duration_seconds: 45.3,
+        scenario: scenario,
+        execution_mode: mode,
+        browser_engine: mode === "credentialed" ? "browser-use" : "playwright-fallback",
+        model_provider: "none",
+        code_agent_engine: mode === "credentialed" ? "openhands" : "restricted-local",
+        real_model_invoked: false,
+        fallback_used: true,
       });
       setEvents([
         { phase: "PIG", timestamp: "2026-07-23T10:00:02Z", message: "Building Product Intent Graph" },
@@ -152,7 +170,23 @@ export default function HomePage() {
         Human Web Evaluator: Autonomous browser exploration → defect detection → deterministic replay → repair.
       </p>
 
-      <div className="mt-6 flex gap-4">
+      <div className="mt-6 flex gap-4 items-center">
+        <select
+          className="px-3 py-2 border rounded text-sm"
+          value={scenario}
+          onChange={(e) => setScenario(e.target.value)}
+        >
+          <option value="coupon-buggy">Coupon Discount Bug</option>
+          <option value="quantity-buggy">Cart Quantity Bug</option>
+        </select>
+        <select
+          className="px-3 py-2 border rounded text-sm"
+          value={mode}
+          onChange={(e) => setMode(e.target.value)}
+        >
+          <option value="fallback">Fallback (Playwright)</option>
+          <option value="credentialed">Credentialed (browser-use + OpenHands)</option>
+        </select>
         <button
           className="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700"
           onClick={startRun}
@@ -257,6 +291,51 @@ export default function HomePage() {
               )}
             </div>
           </div>
+
+          {/* Execution Metadata */}
+          {run.execution_mode && (
+            <div className="bg-white border rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <h2 className="text-lg font-semibold">Execution Metadata</h2>
+                {trustBadge("meta", "det")}
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <span className="text-slate-500">Scenario:</span>{" "}
+                  <span className="font-mono">{run.scenario || "coupon-buggy"}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500">Mode:</span>{" "}
+                  <span className={`font-semibold ${run.execution_mode === "credentialed" ? "text-green-600" : "text-amber-600"}`}>
+                    {run.execution_mode}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-slate-500">Browser Engine:</span>{" "}
+                  <span className="font-mono">{run.browser_engine || "playwright-fallback"}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500">Code Agent:</span>{" "}
+                  <span className="font-mono">{run.code_agent_engine || "restricted-local"}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500">Model Provider:</span>{" "}
+                  <span className="font-mono">{run.model_provider || "none"}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500">Real Model Invoked:</span>{" "}
+                  <span className={run.real_model_invoked ? "text-green-600 font-semibold" : "text-amber-600"}>
+                    {run.real_model_invoked ? "Yes" : "No (fallback)"}
+                  </span>
+                </div>
+              </div>
+              {!run.real_model_invoked && (
+                <div className="mt-3 p-2 bg-amber-50 border border-amber-200 rounded text-xs text-amber-700">
+                  Status: HACKATHON_MVP_BLOCKED_BY_CREDENTIAL — Set AUTOQA_LLM_API_KEY and OPENHANDS_API_KEY to enable real model execution.
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Before/After Comparison */}
           <div className="bg-white border rounded-lg p-4">

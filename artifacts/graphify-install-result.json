@@ -1,0 +1,59 @@
+{
+  "attempted_at": "2026-07-23T00:00:00Z",
+  "platform": "windows",
+  "python_version": "3.12.13",
+  "package": "graphifyy",
+  "cli": "graphify",
+  "command": "uv tool install graphifyy",
+  "exit_code": 0,
+  "installed_version": "0.9.25",
+  "executables": ["graphify", "graphify-mcp"],
+  "commands": [
+    {
+      "command": "graphify --version",
+      "exit_code": 0,
+      "output": "graphify 0.9.25"
+    },
+    {
+      "command": "graphify --help",
+      "exit_code": 0,
+      "output": "help text printed"
+    },
+    {
+      "command": "graphify install --project",
+      "exit_code": 0,
+      "generated_files": [
+        ".claude/skills/graphify/SKILL.md",
+        ".claude/skills/graphify/references",
+        ".claude/settings.json",
+        ".claude/CLAUDE.md"
+      ]
+    },
+    {
+      "command": "graphify devin install",
+      "exit_code": 0,
+      "generated_files": [
+        "~/.config/devin/skills/graphify/SKILL.md"
+      ]
+    },
+    {
+      "command": "graphify extract . --code-only",
+      "exit_code": 0,
+      "output": "wrote graphify-out/graph.json: 1555 nodes, 2589 edges, 153 communities"
+    },
+    {
+      "command": "graphify cluster-only .",
+      "exit_code": 0,
+      "generated_files": [
+        "graphify-out/graph.json",
+        "graphify-out/GRAPH_REPORT.md",
+        "graphify-out/graph.html",
+        "graphify-out/.graphify_analysis.json",
+        "graphify-out/manifest.json",
+        "graphify-out/.graphify_labels.json"
+      ]
+    }
+  ],
+  "status": "GRAPHIFY_INSTALLED",
+  "impact": "Graphify is installed and a code-only repo graph has been generated. It is used for repository navigation and agent skill integration."
+}

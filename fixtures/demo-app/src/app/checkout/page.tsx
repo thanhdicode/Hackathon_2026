@@ -3,19 +3,16 @@
 import { useState } from "react";
 import { PRODUCTS } from "@/data/products";
 import { calculateDiscount, formatVnd } from "@/lib/pricing";
+import { calculateCartSubtotal, updateQuantity, type CartItem } from "@/lib/cart-utils";
 
 export default function CheckoutPage() {
-  const [quantities, setQuantities] = useState<Record<string, number>>({
-    p1: 1,
-    p2: 1,
-  });
+  const [items, setItems] = useState<CartItem[]>(
+    PRODUCTS.map((p) => ({ id: p.id, priceVnd: p.priceVnd, quantity: p.id === "p1" || p.id === "p2" ? 1 : 0 }))
+  );
   const [couponCode, setCouponCode] = useState("");
   const [appliedCode, setAppliedCode] = useState<string | null>(null);
 
-  const subtotal = PRODUCTS.reduce(
-    (sum, p) => sum + p.priceVnd * (quantities[p.id] ?? 0),
-    0
-  );
+  const subtotal = calculateCartSubtotal(items);
 
   const discountResult =
     appliedCode !== null
@@ -26,20 +23,43 @@ export default function CheckoutPage() {
     setAppliedCode(couponCode.trim());
   };
 
+  const handleQtyChange = (id: string, delta: number) => {
+    setItems((prev) => updateQuantity(prev, id, delta));
+  };
+
   return (
     <div>
       <h2 className="text-xl font-semibold mb-4">Checkout</h2>
 
       <div className="bg-white border rounded-lg p-4 mb-4">
         <h3 className="font-medium mb-2">Order Summary</h3>
-        {PRODUCTS.filter((p) => (quantities[p.id] ?? 0) > 0).map((p) => (
-          <div key={p.id} className="flex justify-between py-1 text-sm">
-            <span>
-              {p.name} x{quantities[p.id]}
-            </span>
-            <span>{formatVnd(p.priceVnd * (quantities[p.id] ?? 0))}</span>
-          </div>
-        ))}
+        {items.filter((i) => i.quantity > 0).map((item) => {
+          const product = PRODUCTS.find((p) => p.id === item.id);
+          if (!product) return null;
+          return (
+            <div key={item.id} className="flex justify-between items-center py-1 text-sm">
+              <span>{product.name}</span>
+              <div className="flex items-center gap-2">
+                <button
+                  className="px-2 py-1 border rounded text-xs"
+                  onClick={() => handleQtyChange(item.id, -1)}
+                  data-testid={`qty-decrease-${item.id}`}
+                >
+                  -
+                </button>
+                <span data-testid={`qty-value-${item.id}`}>{item.quantity}</span>
+                <button
+                  className="px-2 py-1 border rounded text-xs"
+                  onClick={() => handleQtyChange(item.id, 1)}
+                  data-testid={`qty-increase-${item.id}`}
+                >
+                  +
+                </button>
+              </div>
+              <span>{formatVnd(item.priceVnd * item.quantity)}</span>
+            </div>
+          );
+        })}
         <div className="border-t mt-2 pt-2">
           <div
             className="flex justify-between font-semibold"

@@ -1,4 +1,4 @@
-.PHONY: check-prerequisites bootstrap graph graph-update graph-query validate-foundation validate-foundation-local docs-check skills-check agents-check mcp-check demo-install demo-start demo-test hero-demo hero-demo-reset hero-demo-report human-web-demo persona-evaluation-demo
+.PHONY: check-prerequisites bootstrap graph graph-update graph-query validate-foundation validate-foundation-local docs-check skills-check agents-check mcp-check demo-install demo-start demo-test hero-demo hero-demo-reset hero-demo-report human-web-demo persona-evaluation-demo final-demo final-demo-fallback final-demo-credentialed mvp-benchmark credentialed-tests credentialed-preflight
 
 check-prerequisites:
 	./scripts/bootstrap/check-prerequisites.sh
@@ -62,3 +62,29 @@ human-web-demo:
 
 persona-evaluation-demo:
 	$(PYTHON) -c "from autoqa_orchestrator.human_web_demo import run_persona_evaluation_demo; import json; print(json.dumps(run_persona_evaluation_demo(), indent=2))"
+
+final-demo-fallback:
+	$(PYTHON) scripts/restore_fixture.py $(SCENARIO)
+	$(PYTHON) -m autoqa_orchestrator.human_web_demo --approve-patch --scenario $(SCENARIO) --mode fallback
+
+final-demo-credentialed:
+	$(PYTHON) scripts/restore_fixture.py $(SCENARIO)
+	$(PYTHON) -m autoqa_orchestrator.human_web_demo --approve-patch --scenario $(SCENARIO) --mode credentialed
+
+final-demo:
+ifeq ($(AUTOQA_LLM_API_KEY)$(GEMINI_API_KEY)$(OPENAI_API_KEY)$(ANTHROPIC_API_KEY),)
+	@echo "No API keys detected — using fallback mode"
+	$(MAKE) final-demo-fallback SCENARIO=$(SCENARIO)
+else
+	@echo "API keys detected — using credentialed mode"
+	$(MAKE) final-demo-credentialed SCENARIO=$(SCENARIO)
+endif
+
+mvp-benchmark:
+	$(PYTHON) scripts/run_mvp_benchmark.py --mode $(MODE)
+
+credentialed-tests:
+	$(PYTHON) -m pytest tests/credentialed/ -v --tb=short
+
+credentialed-preflight:
+	$(PYTHON) scripts/credentialed_preflight.py
