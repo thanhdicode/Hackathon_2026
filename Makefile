@@ -1,4 +1,4 @@
-.PHONY: check-prerequisites bootstrap graph graph-update graph-query validate-foundation validate-foundation-local docs-check skills-check agents-check mcp-check
+.PHONY: check-prerequisites bootstrap graph graph-update graph-query validate-foundation validate-foundation-local docs-check skills-check agents-check mcp-check demo-install demo-start demo-test hero-demo hero-demo-reset hero-demo-report
 
 check-prerequisites:
 	./scripts/bootstrap/check-prerequisites.sh
@@ -37,3 +37,22 @@ agents-check:
 
 mcp-check:
 	$(PYTHON) tests/foundation/validate_foundation.py --allow-external-blockers --only-mcp
+
+demo-install:
+	cd fixtures/demo-app && pnpm install
+
+demo-start:
+	cd fixtures/demo-app && pnpm dev
+
+demo-test:
+	cd fixtures/demo-app && npx vitest run
+
+hero-demo:
+	$(PYTHON) -m autoqa_orchestrator.hero_demo --approve-patch --approve-local-apply
+
+hero-demo-reset:
+	$(PYTHON) scripts/restore_fixture.py buggy
+
+hero-demo-report:
+	@echo "Hero demo report — check artifacts/runs/ for latest run"
+	@ls -t artifacts/runs/ 2>/dev/null | head -1 | xargs -I{} cat artifacts/runs/{}/manifest.json 2>/dev/null || echo "No runs found"

@@ -90,6 +90,10 @@ def _is_external_allowed(p: Path) -> bool:
 def _is_product_file(p: Path) -> bool:
     if '/.git/' in str(p):
         return False
+    if 'node_modules' in p.parts:
+        return False
+    if '.next' in p.parts:
+        return False
     if 'external' in p.parts and not _is_external_allowed(p):
         return False
     return True

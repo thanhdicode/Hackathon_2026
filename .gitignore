@@ -9,12 +9,15 @@ node_modules/
 dist/
 build/
 coverage/
+*.tsbuildinfo
+next-env.d.ts
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 playwright-report/
 test-results/
 artifacts/private/
+artifacts/runs/
 sandboxes/
 .qoder/settings.local.json
 graphify-out/cache/
