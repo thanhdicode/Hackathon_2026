@@ -50,7 +50,7 @@ print(f'vocab: {len(vocab)} tokens')
    - If a query concept has no plausible token in the vocab, skip it — do not substitute a near-synonym from training memory.
    - If **no** vocab tokens match the query at all, output an empty list and tell the user the corpus has no relevant vocabulary for this question. Do not fabricate a search.
    - Translate cross-language: Russian "аутентификация" → look for `auth`, `credential`, `token`, `security` IFF present in vocab.
-   - Morphology: "handlers" maps to `handler` IFF present; "todos" maps to `todo` IFF present.
+   - Morphology: "handlers" maps to `handler` IFF present; task list items map to the task token IFF present.
 
 3. Print the selection explicitly to the user before running the query, so the expansion is auditable:
 ```

@@ -17,7 +17,7 @@ AutoQA is a closed-loop product tester that discovers, uses, judges, reproduces,
 
 ## Current phase
 
-Architecture-ready scaffolding completed. Contracts, packages, services, fake adapters, tests, Docker files, ADRs, and documentation are in place.
+Architecture-ready scaffolding completed and foundation validation now passes locally (with external blockers documented). The four reference repositories were cloned, `REFERENCE_LOCK.json` and `EXTERNAL-REPOSITORY-AUDIT.md` were refreshed, shell script line endings were normalized, and `pyproject.toml` test paths were fixed so `pytest` resolves `scripts.restore_fixture`.
 
 ## Active constraints
 
@@ -37,14 +37,16 @@ Architecture-ready scaffolding completed. Contracts, packages, services, fake ad
 
 - Graphify not available in current environment; recorded as `BLOCKED_EXTERNAL`.
 - Docker, Qoder CLI, and Graphify MCP not installed locally.
+- Demo Next.js dev server startup is unreliable in the Windows sandbox, so `tests/e2e` could not be completed here.
 - External repository API drift may affect adapter implementations.
 
 ## Next tasks
 
-1. Install Graphify and run `make graph` when network is available.
+1. On a Linux/OSX/WSL machine with Docker, Qoder CLI, and Graphify installed, run `make bootstrap`, `make graph`, and `make validate-foundation`.
 2. Connect real browser-use, Playwright, and OpenHands adapters behind ports.
 3. Implement control-plane API and worker queue consumers.
 4. Build the hero demo vertical slice with a seeded defect.
+5. Run `pytest tests/e2e` and `python -m autoqa_orchestrator.hero_demo` once the demo server starts reliably.
 
 ## Things agents must never do
 

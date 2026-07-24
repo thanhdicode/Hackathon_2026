@@ -41,6 +41,7 @@ line-length = 100
 testpaths = ["tests", "packages", "services"]
 norecursedirs = ["tests/credentialed"]
 pythonpath = [
+    ".",
     "packages/contracts/src",
     "packages/agent-protocol/src",
     "packages/evidence-schema/src",
@@ -55,4 +56,5 @@ pythonpath = [
     "services/fault-localizer/src",
     "services/patch-worker/src",
     "services/verifier/src",
+    "scripts",
 ]
