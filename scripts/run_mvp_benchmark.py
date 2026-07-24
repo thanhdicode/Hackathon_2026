@@ -54,9 +54,10 @@ def run_scenario(scenario: dict[str, Any], execution_mode: str = "fallback") -> 
             "metrics": {},
         }
 
-    # Run the demo orchestrator
+    # Run the demo orchestrator using the fixture mode the demo expects
+    demo_scenario = scenario.get("fixture_mode", scenario_id)
     demo_cmd = [sys.executable, "-m", "autoqa_orchestrator.human_web_demo",
-                "--scenario", scenario_id, "--mode", execution_mode]
+                "--scenario", demo_scenario, "--mode", execution_mode]
 
     start_time = time.monotonic()
     result = subprocess.run(

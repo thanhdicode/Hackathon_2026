@@ -1,0 +1,38 @@
+{
+  "run_id": "hwd_b8Ih7Z4Ib_jc_AJd",
+  "status": "ERROR",
+  "scenario": "coupon-buggy",
+  "execution_mode": "fallback",
+  "browser_engine": "playwright-fallback",
+  "model_provider": "none",
+  "code_agent_engine": "restricted-local",
+  "real_model_invoked": false,
+  "fallback_used": true,
+  "persona_name": "",
+  "pig_node_count": 0,
+  "pig_edge_count": 0,
+  "plan_action_count": 0,
+  "browser_session_status": "",
+  "functional_verdict": "",
+  "ux_issue_count": 0,
+  "rejected_injections": 0,
+  "replay_compiled": false,
+  "reproduction_success": false,
+  "localized_file": "",
+  "patched": false,
+  "build_success": false,
+  "verification_success": false,
+  "before_values": {},
+  "after_values": {},
+  "errors": [
+    "Command '['C:\\\\Python314\\\\python.exe', 'C:\\\\Users\\\\ADMIN\\\\Downloads\\\\autoqa-foundation\\\\autoqa-foundation\\\\services\\\\scripts\\\\restore_fixture.py', 'coupon-buggy']' returned non-zero exit status 2."
+  ],
+  "state_transitions": [
+    {
+      "phase": "START",
+      "message": "Restoring fixture: coupon-buggy",
+      "timestamp": "2026-07-23T17:41:47.513385+00:00"
+    }
+  ],
+  "duration_seconds": 0.03
+}

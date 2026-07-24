@@ -1,6 +1,6 @@
 {
   ".claude/settings.json": {
-    "mtime": 1784825839.928862,
+    "mtime": 1784827904.243285,
     "ast_hash": "8af347b859a43a52f70946bfa995b2eb",
     "semantic_hash": "8af347b859a43a52f70946bfa995b2eb"
   },
@@ -50,9 +50,9 @@
     "semantic_hash": "abe7dcf5feafb92b26452bcb163ae12f"
   },
   "artifacts/graphify-install-result.json": {
-    "mtime": 1784824679.0493412,
-    "ast_hash": "24c005f7cc3eed5400bcca0728344909",
-    "semantic_hash": "24c005f7cc3eed5400bcca0728344909"
+    "mtime": 1784826615.6394658,
+    "ast_hash": "720307e2f81e676966a0c8f51905df8f",
+    "semantic_hash": "720307e2f81e676966a0c8f51905df8f"
   },
   "benchmarks/mvp/benchmark_manifest.json": {
     "mtime": 1784823471.6064565,
@@ -110,7 +110,7 @@
     "semantic_hash": "2d067b0657d34b40c487116b692181c3"
   },
   "fixtures/demo-app/src/lib/cart-utils.ts": {
-    "mtime": 1784824847.5776641,
+    "mtime": 1784827249.7192705,
     "ast_hash": "7ff21194bdc6a14a8794d281da4778c4",
     "semantic_hash": "7ff21194bdc6a14a8794d281da4778c4"
   },
@@ -120,7 +120,7 @@
     "semantic_hash": "0c0ce4c2c36338e24c85d6b9164d5c5d"
   },
   "fixtures/demo-app/src/lib/pricing.ts": {
-    "mtime": 1784824847.5776641,
+    "mtime": 1784827249.7182612,
     "ast_hash": "6868f07d0e710ce414ac601bc9b04c8c",
     "semantic_hash": "6868f07d0e710ce414ac601bc9b04c8c"
   },
@@ -1018,5 +1018,15 @@
     "mtime": 1784824186.9040143,
     "ast_hash": "ab27e802856e974b28652fbf6a201c94",
     "semantic_hash": "ab27e802856e974b28652fbf6a201c94"
+  },
+  "scripts/credentialed_preflight.py": {
+    "mtime": 1784826733.3100045,
+    "ast_hash": "12f03e806dabcfd79cec10a745afa822",
+    "semantic_hash": "12f03e806dabcfd79cec10a745afa822"
+  },
+  "wsl-openhands.sh": {
+    "mtime": 1784826261.748025,
+    "ast_hash": "79d02c974c12446b86d0a730365be43f",
+    "semantic_hash": "79d02c974c12446b86d0a730365be43f"
   }
 }

@@ -56,7 +56,7 @@ from autoqa_browser.models import JourneyExecutionRequest, JourneyExecutionResul
 from autoqa_orchestrator.invariants import expected_discount, expected_total, validate_checkout
 from autoqa_shared.core import gen_id, sha256_text
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[4]
 DEMO_APP_PATH = REPO_ROOT / "fixtures" / "demo-app"
 ARTIFACTS_ROOT = REPO_ROOT / "artifacts" / "runs"
 
@@ -410,6 +410,7 @@ class HumanWebDemo:
         request = JourneyExecutionRequest(
             run_id=self.run_id,
             base_url=base_url,
+            persona_id=persona.persona_id,
             journey_steps=journey_steps,
         )
 

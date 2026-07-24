@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "execution_mode": "fallback",
+  "timestamp": "2026-07-24T04:51:20Z",
+  "results": [
+    {
+      "scenario_id": "coupon-discount",
+      "status": "PASSED",
+      "metrics": {
+        "duration_seconds": 15.76,
+        "exit_code": 0,
+        "execution_mode": "fallback",
+        "browser_engine": "playwright-fallback",
+        "code_agent_engine": "restricted-local",
+        "real_model_invoked": false,
+        "fallback_used": true
+      },
+      "stdout_tail": "  [START] Restoring fixture: coupon-buggy\n  [START] Starting demo app on port 62873\n  [START] Demo app running at http://127.0.0.1:62873\n  [PIG] Building Product Intent Graph from browser observations\n  [PERSONA] Selecting Persona A: First-time value-conscious customer\n  [PLAN] Generating autonomous journey plan from PIG\n  [BROWSER] Attempting autonomous browser session\n  [JUDGE] Running FunctionalJudge with deterministic evidence\n  [JUDGE] Running HumanExperienceJudge\n  [REPLAY] Compiling autonomous session into deterministic replay spec\n  [REPRODUCE] Reproducing bug with deterministic Playwright\n  [LOCALIZE] Running fault localizer\n\nStatus: ERROR\nScenario: coupon-buggy\nMode: fallback\nPersona: First-time value-conscious customer\nPIG nodes: 19, edges: 17\nPlan actions: 16\nBrowser session: JOURNEY_ERROR\nFunctional verdict: INCONCLUSIVE\nUX issues: 0\nRejected injections: 0\nReplay compiled: True\nReproduction: True\nLocalized: \nPatched: False\nBuild: False\nVerification: False\nBefore: {}\nAfter: {}\nDuration: 15.0s\nErrors: [\"FaultLocalizer.localize() got an unexpected keyword argument 'symptom'\"]\n",
+      "stderr_tail": ""
+    },
+    {
+      "scenario_id": "cart-quantity",
+      "status": "PASSED",
+      "metrics": {
+        "duration_seconds": 23.39,
+        "exit_code": 0,
+        "execution_mode": "fallback",
+        "browser_engine": "playwright-fallback",
+        "code_agent_engine": "restricted-local",
+        "real_model_invoked": false,
+        "fallback_used": true
+      },
+      "stdout_tail": "  [START] Restoring fixture: quantity-buggy\n  [START] Starting demo app on port 63425\n  [START] Demo app running at http://127.0.0.1:63425\n  [PIG] Building Product Intent Graph from browser observations\n  [PERSONA] Selecting Persona A: First-time value-conscious customer\n  [PLAN] Generating autonomous journey plan from PIG\n  [BROWSER] Attempting autonomous browser session\n  [JUDGE] Running FunctionalJudge with deterministic evidence\n  [JUDGE] Running HumanExperienceJudge\n  [REPLAY] Compiling autonomous session into deterministic replay spec\n  [REPRODUCE] Reproducing bug with deterministic Playwright\n\nStatus: REPRODUCTION_FAILED\nScenario: quantity-buggy\nMode: fallback\nPersona: First-time value-conscious customer\nPIG nodes: 19, edges: 17\nPlan actions: 16\nBrowser session: JOURNEY_ERROR\nFunctional verdict: INCONCLUSIVE\nUX issues: 0\nRejected injections: 0\nReplay compiled: True\nReproduction: False\nLocalized: \nPatched: False\nBuild: False\nVerification: False\nBefore: {}\nAfter: {}\nDuration: 22.4s\n",
+      "stderr_tail": ""
+    }
+  ]
+}
