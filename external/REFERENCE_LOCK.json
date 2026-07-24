@@ -2,21 +2,21 @@
   {
     "name": "browser-use",
     "repository": "https://github.com/browser-use/browser-use.git",
-    "commit": "96ec5dc1378d26f7dd155df0cef9d6c3e32752dc",
+    "commit": "394ccc157e2c4a22dc6bcdbf25d10e9913c17d5e",
     "license": "MIT",
     "purpose": "reference and adapter development",
     "runtime_integration": "pinned package behind adapter",
-    "cloned_at": "2026-07-23T08:38:05.505304+00:00",
+    "cloned_at": "2026-07-24T05:51:57.432166+00:00",
     "status": "CLONED"
   },
   {
     "name": "openhands",
     "repository": "https://github.com/All-Hands-AI/OpenHands.git",
-    "commit": "96f902a9ac14bf5edfb2e47d759d75c91e4faf28",
+    "commit": "6b04532541bf2b757d4820d31387b6cba6ffcaea",
     "license": "MIT",
     "purpose": "reference and adapter development",
     "runtime_integration": "pinned package behind adapter",
-    "cloned_at": "2026-07-23T08:38:06.431217+00:00",
+    "cloned_at": "2026-07-24T05:51:57.881098+00:00",
     "status": "CLONED"
   },
   {
@@ -26,7 +26,7 @@
     "license": "MIT",
     "purpose": "reference and adapter development",
     "runtime_integration": "pinned package behind adapter",
-    "cloned_at": "2026-07-23T08:38:07.219397+00:00",
+    "cloned_at": "2026-07-24T05:51:58.292604+00:00",
     "status": "CLONED"
   },
   {
@@ -36,7 +36,7 @@
     "license": "MIT",
     "purpose": "reference and adapter development",
     "runtime_integration": "pinned package behind adapter",
-    "cloned_at": "2026-07-23T08:38:08.137084+00:00",
+    "cloned_at": "2026-07-24T05:51:59.022780+00:00",
     "status": "CLONED"
   }
 ]
