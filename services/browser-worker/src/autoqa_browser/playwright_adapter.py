@@ -51,7 +51,7 @@ class PlaywrightAdapter:
         self,
         request: JourneyExecutionRequest,
     ) -> JourneyExecutionResult:
-        """Execute the hero checkout journey using Playwright sync API.
+        """Execute the hero checkout journey using Playwright async API.
 
         This runs the full checkout flow:
         1. Navigate to home page
@@ -62,7 +62,7 @@ class PlaywrightAdapter:
         6. Read subtotal, discount, total
         7. Capture screenshots, console, network, trace
         """
-        from playwright.sync_api import sync_playwright
+        from playwright.async_api import async_playwright
 
         run_id = request.run_id
         artifacts_base = (
@@ -83,13 +83,13 @@ class PlaywrightAdapter:
         start_ms = time.time() * 1000
 
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(headless=self._headless)
-                context = browser.new_context(
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(headless=self._headless)
+                context = await browser.new_context(
                     viewport={"width": 1280, "height": 720}
                 )
 
-                page = context.new_page()
+                page = await context.new_page()
 
                 def on_console(msg: Any) -> None:
                     console_messages.append(
@@ -122,20 +122,20 @@ class PlaywrightAdapter:
                 page.on("requestfailed", on_request_failed)
                 page.on("response", on_response)
 
-                context.tracing.start(screenshots=True, snapshots=True)
+                await context.tracing.start(screenshots=True, snapshots=True)
 
                 base_url = request.base_url.rstrip("/")
 
-                page.goto(base_url, wait_until="networkidle")
+                await page.goto(base_url, wait_until="networkidle")
                 final_url = page.url
 
-                page.click('[data-testid="add-p1"]')
-                page.wait_for_timeout(200)
+                await page.click('[data-testid="add-p1"]')
+                await page.wait_for_timeout(200)
 
-                page.click('[data-testid="add-p2"]')
-                page.wait_for_timeout(200)
+                await page.click('[data-testid="add-p2"]')
+                await page.wait_for_timeout(200)
 
-                subtotal_text_home = page.text_content(
+                subtotal_text_home = await page.text_content(
                     '[data-testid="subtotal"]'
                 )
                 subtotal_home = _parse_vnd(subtotal_text_home or "0")
@@ -143,11 +143,11 @@ class PlaywrightAdapter:
                     {"step": "add_products", "subtotal_on_home": subtotal_home}
                 )
 
-                page.click('[data-testid="go-checkout"]')
-                page.wait_for_load_state("networkidle")
+                await page.click('[data-testid="go-checkout"]')
+                await page.wait_for_load_state("networkidle")
                 final_url = page.url
 
-                subtotal_text = page.text_content(
+                subtotal_text = await page.text_content(
                     '[data-testid="checkout-subtotal"]'
                 )
                 subtotal = _parse_vnd(subtotal_text or "0")
@@ -155,14 +155,14 @@ class PlaywrightAdapter:
                     {"step": "checkout_subtotal", "subtotal_vnd": subtotal}
                 )
 
-                page.fill('[data-testid="coupon-input"]', "SAVE10")
-                page.click('[data-testid="apply-coupon"]')
-                page.wait_for_timeout(500)
+                await page.fill('[data-testid="coupon-input"]', "SAVE10")
+                await page.click('[data-testid="apply-coupon"]')
+                await page.wait_for_timeout(500)
 
-                discount_text = page.text_content(
+                discount_text = await page.text_content(
                     '[data-testid="discount-value"]'
                 )
-                total_text = page.text_content(
+                total_text = await page.text_content(
                     '[data-testid="total-value"]'
                 )
                 discount = _parse_vnd(discount_text or "0")
@@ -181,14 +181,15 @@ class PlaywrightAdapter:
                 screenshot_dir = artifacts_base / "before"
                 screenshot_dir.mkdir(parents=True, exist_ok=True)
                 screenshot_path = screenshot_dir / "checkout.png"
-                page.screenshot(path=str(screenshot_path), full_page=True)
+                await page.screenshot(path=str(screenshot_path), full_page=True)
                 screenshots.append(str(screenshot_path))
 
-                dom_html = page.content()
+                dom_html = await page.content()
                 dom_path = screenshot_dir / "dom.json"
+                elements = await page.query_selector_all("*")
                 dom_data = {
                     "html": dom_html[:50000],
-                    "element_count": len(page.query_selector_all("*")),
+                    "element_count": len(elements),
                 }
                 dom_path.write_text(
                     json.dumps(dom_data, indent=2), encoding="utf-8"
@@ -196,7 +197,10 @@ class PlaywrightAdapter:
                 dom_snapshots.append(str(dom_path))
 
                 trace_path = screenshot_dir / "playwright-trace.zip"
-                context.tracing.stop(path=str(trace_path))
+                await context.tracing.stop(path=str(trace_path))
+
+                await context.close()
+                await browser.close()
 
                 success = True
                 stop_reason = "JOURNEY_COMPLETED"

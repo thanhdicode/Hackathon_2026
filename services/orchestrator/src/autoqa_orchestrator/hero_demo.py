@@ -45,7 +45,7 @@ from autoqa_orchestrator.state_machine import Orchestrator
 from autoqa_shared.core import gen_id, sha256_text
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[4]
 DEMO_APP_PATH = REPO_ROOT / "fixtures" / "demo-app"
 ARTIFACTS_ROOT = REPO_ROOT / "artifacts" / "runs"
 DEMO_PORT = 3111
@@ -111,10 +111,12 @@ class HeroDemoOrchestrator:
     def _start_demo_app(self) -> None:
         """Start the Next.js demo app."""
         self._demo_process = subprocess.Popen(
-            ["npx", "next", "dev", "-p", str(DEMO_PORT)],
+            f"npx next dev -p {DEMO_PORT}",
             cwd=str(DEMO_APP_PATH),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
+            shell=True,
         )
         # Wait for server to be ready
         import httpx
@@ -130,25 +132,37 @@ class HeroDemoOrchestrator:
         raise RuntimeError("Demo app did not start within 30 seconds")
 
     def _stop_demo_app(self) -> None:
-        """Stop the demo app process."""
+        """Stop the demo app process tree."""
         if self._demo_process is not None:
-            self._demo_process.terminate()
+            proc = self._demo_process
             try:
-                self._demo_process.wait(timeout=5)
+                subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                    capture_output=True,
+                )
+            except Exception:
+                pass
+            try:
+                proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                self._demo_process.kill()
+                proc.kill()
             self._demo_process = None
 
     def _build_demo_app(self) -> bool:
         """Build the demo app."""
         try:
             result = subprocess.run(
-                ["npx", "next", "build"],
+                "npx next build",
                 cwd=str(DEMO_APP_PATH),
                 capture_output=True,
                 text=True,
-                timeout=120,
+                shell=True,
+                timeout=180,
             )
+            if result.returncode != 0:
+                self.result.errors.append(
+                    f"Build stderr:\n{result.stderr[-2000:]}\nstdout:\n{result.stdout[-1000:]}"
+                )
             return result.returncode == 0
         except Exception as exc:
             self.result.errors.append(f"Build failed: {exc}")
@@ -158,10 +172,11 @@ class HeroDemoOrchestrator:
         """Run the demo app unit tests."""
         try:
             result = subprocess.run(
-                ["npx", "vitest", "run"],
+                "npx vitest run",
                 cwd=str(DEMO_APP_PATH),
                 capture_output=True,
                 text=True,
+                shell=True,
                 timeout=60,
             )
             return result.returncode == 0
@@ -430,7 +445,7 @@ class HeroDemoOrchestrator:
             spec = importlib.util.spec_from_file_location("restore_fixture", restore_script)
             restore_mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(restore_mod)
-            original_lines = restore_mod.BUGGY_SOURCE.splitlines(keepends=True)
+            original_lines = restore_mod.BUGGY_PRICING.splitlines(keepends=True)
             patched_lines = patched_content.splitlines(keepends=True)
             diff = "".join(
                 difflib.unified_diff(
