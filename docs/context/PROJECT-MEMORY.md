@@ -17,7 +17,7 @@ AutoQA is a closed-loop product tester that discovers, uses, judges, reproduces,
 
 ## Current phase
 
-Architecture-ready scaffolding completed and foundation validation now passes locally (with external blockers documented). The four reference repositories were cloned, `REFERENCE_LOCK.json` and `EXTERNAL-REPOSITORY-AUDIT.md` were refreshed, shell script line endings were normalized, and `pyproject.toml` test paths were fixed so `pytest` resolves `scripts.restore_fixture`.
+Architecture-ready scaffolding completed, the full dependency stack is installed, and the hero demo vertical slice passes end-to-end with `VERTICAL_SLICE_READY` on the Windows sandbox. The remaining external blockers are Docker, Qoder CLI, and Graphify CLI/MCP.
 
 ## Active constraints
 
@@ -37,7 +37,7 @@ Architecture-ready scaffolding completed and foundation validation now passes lo
 
 - Graphify not available in current environment; recorded as `BLOCKED_EXTERNAL`.
 - Docker, Qoder CLI, and Graphify MCP not installed locally.
-- Demo Next.js dev server startup is unreliable in the Windows sandbox, so `tests/e2e` could not be completed here.
+- The demo Next.js dev server now starts reliably after fixing `Popen` I/O redirection and process cleanup.
 - External repository API drift may affect adapter implementations.
 
 ## Next tasks
@@ -45,8 +45,7 @@ Architecture-ready scaffolding completed and foundation validation now passes lo
 1. On a Linux/OSX/WSL machine with Docker, Qoder CLI, and Graphify installed, run `make bootstrap`, `make graph`, and `make validate-foundation`.
 2. Connect real browser-use, Playwright, and OpenHands adapters behind ports.
 3. Implement control-plane API and worker queue consumers.
-4. Build the hero demo vertical slice with a seeded defect.
-5. Run `pytest tests/e2e` and `python -m autoqa_orchestrator.hero_demo` once the demo server starts reliably.
+4. Run `pytest tests/e2e` and `python -m autoqa_orchestrator.hero_demo` to confirm the full loop on the target environment.
 
 ## Things agents must never do
 
