@@ -1,0 +1,8 @@
+node_modules/
+.env
+agentbench-*.json
+agentbench-*.toml
+agentbench-providers.json
+workspace/
+*.log
+.DS_Store

@@ -1,0 +1,130 @@
+{
+  "providers": [
+    {
+      "name": "openrouter",
+      "display": "OpenRouter",
+      "tier": "permanent",
+      "freeModels": [
+        "openrouter/quasar-alpha",
+        "google/gemma-3-27b-it:free",
+        "meta-llama/llama-4-scout:free"
+      ],
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "envKey": "OPENROUTER_API_KEY",
+      "rpm": 20,
+      "rpd": 50,
+      "contextK": 128,
+      "notes": "No credit card. 50 free requests/day; 1,000/day after a one-time $10 top-up. Routes to 20+ free models."
+    },
+    {
+      "name": "groq",
+      "display": "Groq",
+      "tier": "permanent",
+      "freeModels": [
+        "llama-3.3-70b-versatile",
+        "mixtral-8x7b-32768",
+        "gemma2-9b-it"
+      ],
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "envKey": "GROQ_API_KEY",
+      "rpm": 30,
+      "rpd": 1000,
+      "contextK": 128,
+      "notes": "Extremely fast LPU inference. No credit card. 1,000 requests/day."
+    },
+    {
+      "name": "cerebras",
+      "display": "Cerebras",
+      "tier": "permanent",
+      "freeModels": [
+        "llama-3.3-70b"
+      ],
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "envKey": "CEREBRAS_API_KEY",
+      "rpm": 30,
+      "rpd": 1000000,
+      "contextK": 128,
+      "notes": "CS-3 wafer-scale inference. Up to ~1M tokens/day. No credit card."
+    },
+    {
+      "name": "google",
+      "display": "Google AI Studio",
+      "tier": "permanent",
+      "freeModels": [
+        "gemini-1.5-flash-latest",
+        "gemini-1.5-pro-latest"
+      ],
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "envKey": "GEMINI_API_KEY",
+      "rpm": 15,
+      "rpd": 1500,
+      "contextK": 1000,
+      "notes": "1M context window, strong code model. No credit card; prompts may train models outside EU/UK/EEA."
+    },
+    {
+      "name": "github",
+      "display": "GitHub Models",
+      "tier": "permanent",
+      "freeModels": [
+        "gpt-4o",
+        "claude-3.5-sonnet",
+        "llama-3.3-70b"
+      ],
+      "baseUrl": "https://models.inference.ai.azure.com",
+      "envKey": "GITHUB_TOKEN",
+      "rpm": 15,
+      "rpd": 1000,
+      "contextK": 128,
+      "notes": "Free for GitHub accounts. Includes GPT-4o and Claude 3.5 Sonnet. No extra credit card."
+    },
+    {
+      "name": "mistral",
+      "display": "Mistral",
+      "tier": "permanent",
+      "freeModels": [
+        "mistral-small-latest",
+        "codestral-latest"
+      ],
+      "baseUrl": "https://api.mistral.ai/v1",
+      "envKey": "MISTRAL_API_KEY",
+      "rpm": 10,
+      "rpd": 100,
+      "contextK": 32,
+      "notes": "~1B tokens/month experiment tier. Codestral is excellent for code; data may be used for training."
+    },
+    {
+      "name": "ollama",
+      "display": "Ollama (local)",
+      "tier": "local",
+      "freeModels": [
+        "qwen3.6:8b",
+        "llama3.2:3b",
+        "codellama:7b"
+      ],
+      "baseUrl": "http://localhost:11434",
+      "envKey": "OLLAMA_HOST",
+      "rpm": -1,
+      "rpd": -1,
+      "contextK": 128,
+      "notes": "Runs on your own hardware. No token limits or network dependency; requires GPU for large models."
+    }
+  ],
+  "agents": [
+    {
+      "name": "opencode",
+      "description": "Terminal-native coding agent (MIT, 160k+ stars). Best open-source alternative to Claude Code."
+    },
+    {
+      "name": "openhands",
+      "description": "Fully autonomous Docker-sandboxed agent. Best for delegating whole tickets."
+    },
+    {
+      "name": "cline",
+      "description": "VS Code extension + CLI agent. Best if you live inside an editor."
+    },
+    {
+      "name": "kimi-code",
+      "description": "Moonshot AI's terminal agent (Kimi models, ACP, MCP). Closed auth; included for reference."
+    }
+  ]
+}

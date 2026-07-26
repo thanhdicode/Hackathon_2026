@@ -14,6 +14,7 @@ AutoQA is a closed-loop product tester that discovers, uses, judges, reproduces,
 - Docker Compose development environment with isolated sandbox and no host Docker socket.
 - Next.js dashboard scaffold under `apps/web`.
 - Graphify integration is blocked externally; fallback to AST and Git metadata.
+- Added `agentic-coding-workbench/` (Node CLI + Docker) as a self-contained toolkit for evaluating and launching open-source coding agents with free LLM providers.
 
 ## Current phase
 
