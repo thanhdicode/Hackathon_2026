@@ -1,0 +1,42 @@
+services:
+  openhands:
+    image: docker.io/allhands/openhands:0.33
+    container_name: openhands
+    ports:
+      - "3000:3000"
+    environment:
+      - LOG_ALL_EVENTS=true
+      - AGENT_MEMORY_ENABLED=true
+      - LLM_API_KEY=${OPENROUTER_API_KEY:-${LLM_API_KEY}}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+      - LLM_MODEL=${LLM_MODEL:-openrouter/quasar-alpha}
+      - OPENHANDS_RUNTIME=0.33
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - openhands-state:/.openhands
+      - ${HOST_WORKSPACE:-./workspace}:/workspace
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles:
+      - ""
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    profiles:
+      - ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  openhands-state:
+  ollama:

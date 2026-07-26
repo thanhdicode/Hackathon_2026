@@ -1,0 +1,28 @@
+{
+  "name": "agentic-coding-workbench",
+  "version": "0.1.0",
+  "description": "Open-source agentic coding workbench with free LLM API routing and one-command launcher for OpenCode, OpenHands and Kimi Code alternatives.",
+  "main": "src/index.js",
+  "bin": {
+    "agentbench": "./bin/agentbench.js"
+  },
+  "scripts": {
+    "start": "node bin/agentbench.js",
+    "test": "node tests/test-providers.js",
+    "doctor": "node bin/agentbench.js doctor"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "coding-agent",
+    "open-source",
+    "opencode",
+    "openhands",
+    "free-llm-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
